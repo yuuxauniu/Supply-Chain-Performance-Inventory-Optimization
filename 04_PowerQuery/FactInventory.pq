@@ -1,0 +1,6 @@
+let
+    Source = Csv.Document(File.Contents(DataRoot & "\FactInventory.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+    Typed = Table.TransformColumnTypes(Headers, {{"StockItemID", Int64.Type}, {"QuantityOnHand", Int64.Type}, {"LastCostPrice", type number}, {"ReorderLevel", Int64.Type}, {"TargetStockLevel", Int64.Type}, {"BinLocation", type text}, {"LastStocktakeQuantity", Int64.Type}, {"LastEditedWhen", type text}, {"StockItemName", type text}, {"LeadTimeDays", Int64.Type}, {"QuantityPerOuter", Int64.Type}, {"SnapshotDate", type date}, {"InventoryValue", type number}, {"ReferenceExcessUnits", Int64.Type}, {"ReferenceExcessValue", type number}, {"LedgerNetUnits", type number}, {"ImpliedOpeningUnits", type number}, {"Revenue90", type number}, {"COGS90", type number}, {"SoldUnits90", Int64.Type}, {"Demand90", Int64.Type}, {"DemandPrevious90", Int64.Type}, {"DailyMean90", type number}, {"DailyStd90", type number}, {"CV90", type number}, {"WeeklyCV84", type number}, {"DemandChangePct", type number}, {"CoverageDays90", type number}, {"OpenDemandUnits", Int64.Type}, {"OpenPurchaseUnits", Int64.Type}, {"ObservedDemandDays", Int64.Type}, {"DataEligible", type logical}, {"ABC", type text}, {"DailyXYZ", type text}, {"XYZ", type text}}, "en-US")
+in
+    Typed
